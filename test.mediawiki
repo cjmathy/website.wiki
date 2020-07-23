@@ -1,0 +1,97 @@
+== Known bugs ==
+
+I have mainly tested this on Chrome which is all I am concerned about before beta. It seems mostly fine on Firefox but I would expect it to break somewhat on IE. I will probably settle on supporting up-to-date versions of Chrome, Safari, and Firefox and only support Internet Explorer 11.
+
+* Users can only add a publication to a model once the model has been added to the database i.e. you cannot add publications when first adding the model to the database.
+
+== Critical functionality to be added between alpha testing (after initial emails to collaborators) and beta testing (announcement on the dev list) ==
+
+Tasks are color-coded (red = involved, green = quick/easy), order of implementation should be as listed.
+
+'''Critical features'''
+* <span style="color:#FF8C00">Downloading functionality</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1010 ticket]
+* <span style="color:#FF0000">Associate collaborators with a design and store information on the role of each collaborator</span> This requires DB schema and GUI changes
+* <span style="color:#32CD32">Generate a list of collaborators in the credits page</span>
+* <span style="color:#32CD32">Privacy (not all data is public)</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1019 ticket]
+
+'''Miscellaneous features'''
+* <span style="color:#32CD32">Browser detection (show warning on login page if unsupported)</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1006 ticket]
+* <span style="color:#32CD32">Site design.</span> Ask Laurens for his opinions on our page design
+* <span style="color:#32CD32">Add academic and commercial user accounts</span>
+* <span style="color:#32CD32">Add Cristina's/Greg's designs, add Tanja's designs from the Baker lab</span>
+
+'''Nice features - folds, residues of interest, filters (not a lot of data at present)'''
+* <span style="color:#FF8C00">Add Folds to the website</span> This is more of a red ticket since I need to build the Folds website first
+* <span style="color:#FF0000">Schema change. Store residue information and SEQRES->ATOM mapping in the database</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1152 ticket] This paves the way to the residues of interest feature. Storing the mapping saves time creating alignments and PSE files but more importantly, it allows us to manually fix misalignments.
+* <span style="color:#FF0000">Schema change: Feature request! Allow the user to mark residues of interest</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1149 ticket] These residues are then used to generate PyMOL selections and can be listed in the model details.
+* <span style="color:#FF0000">Add filter functionality to search through the designs</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/954 ticket]
+
+== Additional functionality to be added after launch date ==
+
+* Model record cloning - <span  style="color:#FF8C00"> "is there a simple way to duplicate an entry? I managed to find a case (RA114) for which multiple crystal variants are available... they only differ in experiments such as directed evolution, but all the computational parts are the same"</span>
+* <span style="color:#FF8C00">Subscribe-to-function/design functionality</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1005 ticket]
+* <span style="color:#FF8C00">Site/user stats page</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1012 ticket]
+* <span style="color:#FF8C00">Add an admin page</span> This would be shown to the site admin and used for administrative tasks e.g. calling the script to update the list of ligands in the database, removing Projects with no associated models, etc. [https://guybrush.ucsf.edu/trac/oconchus/ticket/1124 ticket]
+* <span style="color:#FF8C00">Add an analysis section to allow uploading of analyses</span> [https://guybrush.ucsf.edu/trac/oconchus/ticket/1013 ticket]
+
+== Potential bugs ==
+
+* when trying to manually upload a crystal (not from the PDB): An error occurred during data entry: Error: An exception occurred adding this model to the database ('(IntegrityError) (1452, 'Cannot add or update a child row: a foreign key constraint fails (`DesignCollection`.`CrystalStructureLigand`, CONSTRAINT `CrystalStructureLigand_ibfk_2` FOREIGN KEY (`LigandPDBCode`) REFERENCES `Ligand` (`PDBCode`))') 'INSERT INTO `CrystalStructureLigand` (`CrystalStructureID`, `LigandPDBCode`) VALUES (%s, %s)' (6L, '[object Array]')'). Ligands are: '[u'[object Array]']'.
+** Amelie: seems to work now :) (maybe it's a Firefox/Safari thing?)
+** Shane: I could not reproduce it but I also have not fixed any code around this. This may be fixed but I'll leave the bug here in the meantime.
+
+== Designs to add to the website ==
+
+=== From RosettaCon 2014 presentations and posters ===
+
+==== Completed designs ====
+
+Shane or Amelie will contact the researchers below and try to get them to use the website. Some people may need manual logins if they do not have/do not want a GitHub account tied to RosettaCommons.
+
+* <span style="color:#32CD32">'''Jorge (Jorge Fallas?), Will (Sheffler?), Baker lab''' and '''Fabio Parmeggiani''' re: oligomers</span>
+** Homo-oligomers
+
+* <span style="color:#32CD32">'''Olga Khersonsky (for or with Gideon Lapidoth), Fleishman lab'''</span>
+** AbDesign models, allosteric antibody design
+** They had a promising design (#64, based off 1x9q) and have crystal structures for that and I think for some failed designs
+
+* <span style="color:#32CD32">'''Sebastian Rämisch, André group'''</span>
+** shape-optimized leucine-rich repeat proteins
+** 2 successful designs
+
+* <span style="color:#FF0000">'''Ryan Hallett, Kuhlman lab'''</span>
+** light-induced dimer (P-P interaction controlled by light)
+** Do they have Rosetta models + designs structures? Seem to have one 1.9A structure (F2)
+** ''They do not have a corresponding design for their models (see email 2014/09/15)''
+
+* <span style="color:#32CD32">'''Birte Höcker''' - non Rosetta models</span>
+
+==== Designs in progress ====
+
+* Fan Yang (fanyang@u.washington.edu), Varani lab?
+** Project is at least associated with the Baker lab
+** Design: transmembrane domain of TRPV1 channel
+* Hossein (? maybe Hossein Fazelinia?), Strauss lab
+* Enrique Marcos, Baker lab
+** Cystatin and ketosteroid isomerase folds
+* Jens
+** Antibody/antigen complexes
+** Design PG9, N109Y
+
+=== Random ideas ===
+* Youtube video (RosettaCommons channel) to promote the designs website? May help to demonstrate the functionality more easily than an email to the dev list and maybe reach non-devs subscribed to that channel. We wouldn't want to spend much time on it since the number of views of RosettaChannel videos are mainly between 70-200.
+* Olga's talk
+** ~successful binder designs rely on rigid surfaces with high secondary structure content
+** Useful for analysis of the set of designs?
+
+== Possible future issues ==
+
+=== SEQRES <-> ATOM residue mapping ===
+
+When generating the PyMOL sessions, we try to align the sequences based on sequences described by the SEQRES records if possible as SEQRES sequences will typically have less gaps. If the SEQRES sequence is unavailable e.g. in the Rosetta models, we use the ATOM record sequence. However, the PyMOL sessions use ATOM residue identifiers so in order to highlight residues of interest, we need a mapping from SEQRES to ATOM sequences. The correct approach would be to use the SIFTS mapping (http://www.ebi.ac.uk/pdbe/docs/sifts/) and we have code to do so given a PDB identifier however we expect to receive PDB files which have not yet been deposited in the PDB, maybe not be publicly accessible, or may not yet have a SIFTS mapping.
+
+For this reason, we currently align the SEQRES and ATOM sequences using Clustal and then use this mapping to generate the ATOM->ATOM mapping needed to identify mutations in PyMOL. This should work fine for most cases since the differences between SEQRES and ATOM sequences should mainly be gaps in the ATOM sequence. However, there are edge cases where the automated mapping may be wrong which would lead to bad selections in the PyMOL session. In the future, once we have more data, we may consider storing the mapping between SEQRES and ATOM sequences in the database. This would have two benefits: i) PSE generation times would be quicker since database lookups would replace Clustal alignments and parsing; ii) the rare misalignments could be manually fixed. There may be a third benefit to the website as we would have the capability of easily presenting the full SEQRES sequences with tooltips giving the ATOM residue IDs.
+
+[[Category:Projects]]
+[[Category:Amelie]]
+[[Category:Shane]]
